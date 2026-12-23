@@ -20,3 +20,5 @@ Summer,15.7,16.7,1.0,1996-2025
 Autumn,6.5,8.1,1.6,1996-2025
 
 ```
+
+City correction held constant after 1967, thermometer moves (1876, 1961) and the 1756 and 1819-1825 repairs: https://bolin.su.se/data/stockholm-historical-temps-daily and the comments on version 3. Summer change without the pre-1859 correction: 0.45. Measured series: spring +3.1, winter +3.1.

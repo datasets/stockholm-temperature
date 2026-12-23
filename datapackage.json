@@ -14,14 +14,14 @@
   ],
   "licenses": [
     {
-      "name": "CC-BY-4.0",
-      "title": "Creative Commons Attribution 4.0",
-      "path": "https://creativecommons.org/licenses/by/4.0/"
+      "name": "ODC-BY-1.0",
+      "title": "Open Data Commons Attribution License (Moberg's record and the combined tables)",
+      "path": "https://opendatacommons.org/licenses/by/1-0/"
     },
     {
-      "name": "ODC-BY-1.0",
-      "title": "Open Data Commons Attribution License (the figures to 2020)",
-      "path": "https://opendatacommons.org/licenses/by/1-0/"
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 (SMHI's measured figures from 2021)",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
     }
   ],
   "sources": [
@@ -94,7 +94,7 @@
           {
             "name": "temperature_measured",
             "type": "number",
-            "description": "Average temperature of the year in °C as measured at the site, including the warmth of the city."
+            "description": "Average temperature of the year in °C at the site, including the warmth of the city. Some months of 1756, 1763 and 1819 to 1825 were repaired by Moberg."
           },
           {
             "name": "winter",
@@ -201,7 +201,7 @@
           {
             "name": "temperature_measured",
             "type": "number",
-            "description": "Average temperature of the month in °C as measured at the site, including the warmth of the city."
+            "description": "Average temperature of the month in °C at the site, including the warmth of the city. Some months of 1756, 1763 and 1819 to 1825 were repaired by Moberg."
           },
           {
             "name": "source",
@@ -360,8 +360,8 @@
     },
     {
       "name": "change-by-season",
-      "title": "Stockholm's winters have warmed by 2.3°C, its summers by 1°C",
-      "description": "Average temperature by season in the record's first hundred years, 1757–1856 (grey), and in the latest 30, 1996–2025 (black). Winter is December to February. The warmth of the city has been taken out.",
+      "title": "Stockholm's winters and springs have warmed by over 2°C, its summers by about 1°C",
+      "description": "Average temperature by season in the record's first hundred years, 1757–1856 (grey), and in the latest 30, 1996–2025 (black), with the warmth of the city taken out. Summer is the least certain: it rests on a correction to the early readings, and without it the rise is under 0.5°C.",
       "resources": [
         "seasons"
       ],
