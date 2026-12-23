@@ -1,0 +1,495 @@
+{
+  "name": "stockholm-temperature",
+  "title": "Stockholm Temperature Since 1756",
+  "description": "Average temperature in Stockholm for every month and year since 1756, measured at the same old observatory. The seven warmest years have all come since 2014.",
+  "keywords": [
+    "stockholm temperature",
+    "sweden climate",
+    "longest temperature record",
+    "historical temperature",
+    "monthly temperature",
+    "climate change",
+    "temperature since 1756",
+    "stockholm observatory"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "name": "ODC-BY-1.0",
+      "title": "Open Data Commons Attribution License (the figures to 2020)",
+      "path": "https://opendatacommons.org/licenses/by/1-0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Anders Moberg (2021), Stockholm Historical Weather Observations: Monthly mean air temperatures since 1756, version 3, Bolin Centre Database",
+      "path": "https://doi.org/10.17043/stockholm-historical-monthly-temperature-3"
+    },
+    {
+      "title": "SMHI open data, monthly mean temperature, station 98230 Stockholm-Observatoriekullen A",
+      "path": "https://www.smhi.se/data/hitta-data-for-en-plats/ladda-ner-vaderobservationer"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "minRows": 4,
+      "resources": {
+        "data/yearly.csv": {
+          "minRows": 270,
+          "key": "year",
+          "maxKeyLoss": 0,
+          "dateField": "year",
+          "maxLagDays": 800
+        },
+        "data/monthly.csv": {
+          "minRows": 3251,
+          "key": "month",
+          "maxKeyLoss": 0,
+          "dateField": "month"
+        },
+        "data/seasons.csv": {
+          "minRows": 4,
+          "key": "season"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/yearly.csv",
+      "name": "yearly",
+      "title": "Stockholm's temperature by year and season since 1756",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "temperature_adjusted",
+            "type": "number",
+            "description": "Average temperature of the year in °C, with the warmth of the city taken out and early summers corrected."
+          },
+          {
+            "name": "average_30_years",
+            "type": "number",
+            "description": "Average of temperature_adjusted over the 30 years up to this one, in °C. Blank before 1785."
+          },
+          {
+            "name": "temperature_measured",
+            "type": "number",
+            "description": "Average temperature of the year in °C as measured at the site, including the warmth of the city."
+          },
+          {
+            "name": "winter",
+            "type": "number",
+            "description": "Adjusted average for December (of the year before), January and February, in °C. Blank for 1756."
+          },
+          {
+            "name": "spring",
+            "type": "number",
+            "description": "Adjusted average for March to May, in °C."
+          },
+          {
+            "name": "summer",
+            "type": "number",
+            "description": "Adjusted average for June to August, in °C."
+          },
+          {
+            "name": "autumn",
+            "type": "number",
+            "description": "Adjusted average for September to November, in °C."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Where the measured figure comes from: Moberg (Stockholm University, to 2020) or SMHI (the weather service, from 2021).",
+            "constraints": {
+              "enum": [
+                "Moberg",
+                "SMHI"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/seasons.csv",
+      "name": "seasons",
+      "title": "Average temperature by season, first 100 years and latest 30",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "type": "string",
+            "description": "Winter is December to February.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "average_first_100_years",
+            "type": "number",
+            "description": "Adjusted average for 1757 to 1856, in °C."
+          },
+          {
+            "name": "average_latest_30_years",
+            "type": "number",
+            "description": "Adjusted average for the latest 30 years, in °C."
+          },
+          {
+            "name": "change",
+            "type": "number",
+            "description": "Latest 30 years minus the first 100, in °C."
+          },
+          {
+            "name": "latest_period",
+            "type": "string",
+            "description": "The 30 years used."
+          }
+        ],
+        "primaryKey": [
+          "season"
+        ]
+      }
+    },
+    {
+      "path": "data/monthly.csv",
+      "name": "monthly",
+      "title": "Stockholm's temperature by month since January 1756",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month, as YYYY-MM.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "temperature_adjusted",
+            "type": "number",
+            "description": "Average temperature of the month in °C, with the warmth of the city taken out and early summers corrected. From 2021 the correction is applied by DataHub."
+          },
+          {
+            "name": "temperature_measured",
+            "type": "number",
+            "description": "Average temperature of the month in °C as measured at the site, including the warmth of the city."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Where the measured figure comes from: Moberg (Stockholm University, to 2020) or SMHI (the weather service, from 2021).",
+            "constraints": {
+              "enum": [
+                "Moberg",
+                "SMHI"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "month"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "yearly-temperature",
+      "title": "All seven of Stockholm's years at 8°C or warmer have come since 2014, in a record that starts in 1756",
+      "description": "Each dot is a year's average temperature; the line is the average of the past 30 years. That line never passed 6.2°C before 1990 and is now 7.4°C. The blue dots are years at 8°C or above. The warmth of the growing city has been taken out.",
+      "resources": [
+        "yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.temperature_adjusted)",
+            "as": "t"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d",
+              "tickCount": 10,
+              "grid": false
+            },
+            "scale": {
+              "nice": false,
+              "domainMin": 1752,
+              "padding": 12
+            }
+          },
+          "y": {
+            "type": "quantitative",
+            "title": "Average temperature of the year, °C",
+            "scale": {
+              "domain": [
+                3,
+                9.5
+              ],
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 34,
+              "opacity": 0.9
+            },
+            "encoding": {
+              "y": {
+                "field": "t",
+                "type": "quantitative"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.t >= 8",
+                  "value": "#2563eb"
+                },
+                "value": "#c3c8d0"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "t",
+                  "title": "Average, °C",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.average_30_years != null && datum.average_30_years !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.average_30_years)",
+                "as": "m"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "m",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1867 || datum.yr === 2020"
+              },
+              {
+                "calculate": "datum.yr + ': ' + format(datum.t, '.1f') + '°C'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -8,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "t",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "change-by-season",
+      "title": "Stockholm's winters have warmed by 2.3°C, its summers by 1°C",
+      "description": "Average temperature by season in the record's first hundred years, 1757–1856 (grey), and in the latest 30, 1996–2025 (black). Winter is December to February. The warmth of the city has been taken out.",
+      "resources": [
+        "seasons"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 240,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.average_first_100_years)",
+            "as": "a"
+          },
+          {
+            "calculate": "toNumber(datum.average_latest_30_years)",
+            "as": "b"
+          },
+          {
+            "calculate": "'+' + format(toNumber(datum.change), '.1f') + '°C'",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "season",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "Winter",
+              "Spring",
+              "Summer",
+              "Autumn"
+            ],
+            "axis": {
+              "labelFontSize": 13,
+              "ticks": false,
+              "domain": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "strokeWidth": 3,
+              "color": "#b6bcc6"
+            },
+            "encoding": {
+              "x": {
+                "field": "a",
+                "type": "quantitative",
+                "title": "Average temperature, °C",
+                "scale": {
+                  "domain": [
+                    -5,
+                    20
+                  ],
+                  "nice": false
+                }
+              },
+              "x2": {
+                "field": "b"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 130,
+              "opacity": 1,
+              "color": "#8b919d"
+            },
+            "encoding": {
+              "x": {
+                "field": "a",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 130,
+              "opacity": 1,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "b",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "season",
+                  "title": "Season"
+                },
+                {
+                  "field": "a",
+                  "title": "1757–1856, °C"
+                },
+                {
+                  "field": "b",
+                  "title": "Latest 30 years, °C"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 12,
+              "fontSize": 13,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "b",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

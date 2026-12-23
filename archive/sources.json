@@ -1,0 +1,36 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "bolin_v3_nonhom.csv",
+      "url": "https://bolin.su.se/data/uploads/stockholm-historical-temps-monthly-3.zip",
+      "bytes": 21957,
+      "sha256": "aae94d8eb3fc41f5cb6376ba4c3970d9ca624d9a254ef710aa38e0d190c81dbb"
+    },
+    {
+      "name": "bolin_v3_homo.csv",
+      "url": "https://bolin.su.se/data/uploads/stockholm-historical-temps-monthly-3.zip",
+      "bytes": 21974,
+      "sha256": "7568ec32c2aad199fe77a383867e5c2cb520c00218901e478c6232e84b52c3cd"
+    },
+    {
+      "name": "bolin_v3_adjust.csv",
+      "url": "https://bolin.su.se/data/uploads/stockholm-historical-temps-monthly-3.zip",
+      "bytes": 21966,
+      "sha256": "7b0af2fb157b1eefed1aa6ec58304dc6bb8bb0e45c9590d2ffcc2bd47ca4b8ab"
+    },
+    {
+      "name": "smhi_98230_corrected-archive.csv",
+      "url": "https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/22/station/98230/period/corrected-archive/data.csv",
+      "bytes": 21130,
+      "sha256": "562a1f93dcc2278362be5c1ed684c3966ed902d5fd5c626facd03b34fe0152ab"
+    },
+    {
+      "name": "smhi_98230_latest-months.csv",
+      "url": "https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/22/station/98230/period/latest-months/data.csv",
+      "bytes": 1847,
+      "sha256": "f021c5aeb51005cdb600ac426847cc00ba528072d579f9ebb90751df052980d5"
+    }
+  ]
+}
