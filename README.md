@@ -1,6 +1,6 @@
 People have measured the temperature at Stockholm's old observatory since 1756, and the seven warmest years have all come since 2014. The last 30 years averaged 7.4°C, against 5.6°C in the record's first hundred. That is with the warmth of the growing city taken out. This dataset gives the average temperature for every month and year.
 
-Updated monthly from the Swedish weather service, SMHI. The latest month is November 2026.
+Updated monthly from the Swedish weather service, SMHI.
 
 ## What stands out
 
